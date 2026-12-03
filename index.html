@@ -680,7 +680,7 @@ $('#gBtn').onclick=async()=>{
   if(!tg?.initData){gm('Открой игру из Telegram-бота — вход через браузер отключён.');return}
   if(!FIREBASE_CONFIG.apiKey||!auth||!db){gm('Сначала настрой Firebase и серверный /api/telegram/auth.');return}
   tg.ready();tg.expand();gm('Проверяем Telegram…');
-  const res=await fetch(API_BASE+'/api/telegram/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})});
+  const res=await const res=await fetch('/.netlify/functions/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})});
   if(!res.ok)throw new Error('Сервер не подтвердил Telegram-профиль ('+res.status+')');
   const data=await res.json();if(!data.customToken)throw new Error('Сервер не вернул Firebase customToken');
   await auth.signInWithCustomToken(data.customToken);
