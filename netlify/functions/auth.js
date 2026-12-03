@@ -14,7 +14,8 @@ exports.handler = async (event) => {
   }
 
   try {
-    const params = new URLSearchParams(event.body || "");
+    const body = JSON.parse(event.body || "{}");
+    const params = new URLSearchParams(body.initData || "");
     const hash = params.get("hash");
     if (!hash) throw new Error("Missing hash");
 
