@@ -335,7 +335,12 @@ let S=defState();
 const today=()=>new Date().toISOString().slice(0,10);
 const qDone=q=>S.qd&&S.qd.d===today()&&S.qd.ids[q.id];
 /* ===== FIREBASE: вставь СВОЙ конфиг (см. README) ===== */
-const FIREBASE_CONFIG={apiKey:"",authDomain:"",projectId:"",appId:""};
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyBbCn6YR_mvj4zABMll8og9IflYZb4P6uA",
+  authDomain:"tipy-game.firebaseapp.com",
+  projectId:"tipy-game",
+  appId:"1:283129210009:web:50deb411e7f2d7d0474408"
+};
 let db,auth,ME=null,saveT=0,lastW=0;
 const pref=()=>db.collection('players').doc(ME.uid);
 const worthOf=st=>st.coins+Object.keys(st.inv).reduce((a,id)=>a+(byId[id]?price(byId[id])*Math.max(0,st.inv[id]):0),0);
